@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Omaamp's headless engine: the embedded cliamp, isolated from any cliamp the
+# user runs themselves. Started by omaamp-engine.service (or by Omaamp).
+#
+#   config, socket, Spotify credentials, playlists: ~/.config/omaamp/engine/
+#   MPRIS name: org.mpris.MediaPlayer2.omaamp (needs the packaged cliamp patch)
+set -euo pipefail
+
+here="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+engine_dir="${OMAAMP_ENGINE_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/omaamp/engine}"
+
+if [[ -n "${OMAAMP_CLIAMP:-}" ]]; then
+  cliamp="$OMAAMP_CLIAMP"
+elif [[ -x "$here/cliamp" ]]; then
+  cliamp="$here/cliamp"                 # /usr/lib/omaamp/cliamp (packaged)
+else
+  cliamp="$(command -v cliamp)"         # running from a checkout
+fi
+
+# Config template: packaged layout (<prefix>/lib/omaamp -> <prefix>/share/omaamp),
+# then a checkout's data/, then a built-in default.
+template=""
+for candidate in "${OMAAMP_SHARE:-}/engine-config.toml" \
+                 "$here/../../share/omaamp/engine-config.toml" \
+                 "$here/../data/engine-config.toml"; do
+  if [[ -f "$candidate" ]]; then template="$candidate"; break; fi
+done
+
+mkdir -p "$engine_dir"
+chmod 700 "$engine_dir"
+if [[ ! -e "$engine_dir/config.toml" ]]; then
+  if [[ -n "$template" ]]; then
+    install -m 600 "$template" "$engine_dir/config.toml"
+  else
+    (umask 077; printf 'provider = "spotify"\n\n[spotify]\nbitrate = 320\n' > "$engine_dir/config.toml")
+  fi
+fi
+
+export CLIAMP_CONFIG_DIR="$engine_dir"
+export CLIAMP_MPRIS_NAME=omaamp
+export CLIAMP_MPRIS_IDENTITY=Omaamp
+export CLIAMP_MPRIS_DESKTOP=christianlanng.Omaamp
+exec "$cliamp" --daemon "$@"

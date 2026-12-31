@@ -1,0 +1,260 @@
+{
+ "type": "a{oa{sa{sv}}}",
+ "data": [
+  {
+   "/org/bluez": {
+    "org.freedesktop.DBus.Introspectable": {},
+    "org.bluez.AgentManager1": {},
+    "org.bluez.ProfileManager1": {}
+   },
+   "/org/bluez/hci0": {
+    "org.freedesktop.DBus.Introspectable": {},
+    "org.bluez.Adapter1": {
+     "Address": {
+      "type": "s",
+      "data": "84:9E:56:00:00:01"
+     },
+     "AddressType": {
+      "type": "s",
+      "data": "public"
+     },
+     "Name": {
+      "type": "s",
+      "data": "desktop"
+     },
+     "Alias": {
+      "type": "s",
+      "data": "desktop"
+     },
+     "Class": {
+      "type": "u",
+      "data": 7078148
+     },
+     "Connectable": {
+      "type": "b",
+      "data": true
+     },
+     "Powered": {
+      "type": "b",
+      "data": true
+     },
+     "PowerState": {
+      "type": "s",
+      "data": "on"
+     },
+     "Discoverable": {
+      "type": "b",
+      "data": true
+     },
+     "DiscoverableTimeout": {
+      "type": "u",
+      "data": 0
+     },
+     "Pairable": {
+      "type": "b",
+      "data": true
+     },
+     "PairableTimeout": {
+      "type": "u",
+      "data": 0
+     },
+     "Discovering": {
+      "type": "b",
+      "data": false
+     },
+     "UUIDs": "<redacted>",
+     "Modalias": {
+      "type": "s",
+      "data": "usb:v1D6Bp0246d0558"
+     },
+     "Roles": {
+      "type": "as",
+      "data": [
+       "central",
+       "peripheral"
+      ]
+     },
+     "Manufacturer": {
+      "type": "q",
+      "data": 70
+     },
+     "Version": {
+      "type": "y",
+      "data": 13
+     }
+    },
+    "org.freedesktop.DBus.Properties": {},
+    "org.bluez.BatteryProviderManager1": {},
+    "org.bluez.RangingProviderManager1": {},
+    "org.bluez.GattManager1": {},
+    "org.bluez.Media1": {
+     "SupportedUUIDs": "<redacted>",
+     "SupportedFeatures": {
+      "type": "as",
+      "data": [
+       "tx-timestamping"
+      ]
+     }
+    },
+    "org.bluez.NetworkServer1": {},
+    "org.bluez.LEAdvertisingManager1": {
+     "ActiveInstances": {
+      "type": "y",
+      "data": 0
+     },
+     "SupportedInstances": {
+      "type": "y",
+      "data": 16
+     },
+     "SupportedIncludes": {
+      "type": "as",
+      "data": [
+       "tx-power",
+       "appearance",
+       "local-name"
+      ]
+     },
+     "SupportedSecondaryChannels": {
+      "type": "as",
+      "data": [
+       "1M",
+       "2M",
+       "Coded"
+      ]
+     },
+     "SupportedFeatures": {
+      "type": "as",
+      "data": [
+       "CanSetTxPower",
+       "HardwareOffload"
+      ]
+     },
+     "SupportedCapabilities": {
+      "type": "a{sv}",
+      "data": {
+       "MinTxPower": {
+        "type": "n",
+        "data": -27
+       },
+       "MaxTxPower": {
+        "type": "n",
+        "data": 13
+       },
+       "MaxAdvLen": {
+        "type": "y",
+        "data": 251
+       },
+       "MaxScnRspLen": {
+        "type": "y",
+        "data": 251
+       }
+      }
+     }
+    }
+   },
+   "/org/bluez/hci0/dev_84_17_15_11_22_33": {
+    "org.freedesktop.DBus.Introspectable": {},
+    "org.bluez.Device1": {
+     "Address": {
+      "type": "s",
+      "data": "84:17:15:11:22:33"
+     },
+     "AddressType": {
+      "type": "s",
+      "data": "public"
+     },
+     "Name": {
+      "type": "s",
+      "data": "LSX II LT-1a2b3c"
+     },
+     "Alias": {
+      "type": "s",
+      "data": "LSX II LT-1a2b3c"
+     },
+     "Class": {
+      "type": "u",
+      "data": 2360340
+     },
+     "Icon": {
+      "type": "s",
+      "data": "audio-card"
+     },
+     "Paired": {
+      "type": "b",
+      "data": false
+     },
+     "Bonded": {
+      "type": "b",
+      "data": false
+     },
+     "Trusted": {
+      "type": "b",
+      "data": true
+     },
+     "Blocked": {
+      "type": "b",
+      "data": false
+     },
+     "LegacyPairing": {
+      "type": "b",
+      "data": false
+     },
+     "CablePairing": {
+      "type": "b",
+      "data": false
+     },
+     "Connected": {
+      "type": "b",
+      "data": false
+     },
+     "UUIDs": "<redacted>",
+     "Modalias": {
+      "type": "s",
+      "data": "usb:v1D6Bp0246d0542"
+     },
+     "Adapter": {
+      "type": "o",
+      "data": "/org/bluez/hci0"
+     },
+     "Connectable": {
+      "type": "b",
+      "data": true
+     },
+     "ServicesResolved": {
+      "type": "b",
+      "data": false
+     }
+    },
+    "org.freedesktop.DBus.Properties": {},
+    "org.bluez.Bearer.BREDR1": {
+     "Adapter": {
+      "type": "o",
+      "data": "/org/bluez/hci0"
+     },
+     "Paired": {
+      "type": "b",
+      "data": false
+     },
+     "Bonded": {
+      "type": "b",
+      "data": false
+     },
+     "Connected": {
+      "type": "b",
+      "data": false
+     },
+     "Connectable": {
+      "type": "b",
+      "data": true
+     }
+    },
+    "org.bluez.MediaControl1": {
+     "Connected": {
+      "type": "b",
+      "data": false
+     }
+    }
+   }
+  }
+ ]
+}

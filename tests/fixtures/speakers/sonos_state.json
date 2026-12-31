@@ -1,0 +1,42 @@
+{
+ "player_name": "Hifi",
+ "volume": 30,
+ "mute": false,
+ "bass": 10,
+ "treble": 0,
+ "loudness": true,
+ "balance": [
+  100,
+  100
+ ],
+ "fixed_volume": false,
+ "supports_fixed_volume": true,
+ "is_playing_line_in": false,
+ "transport": {
+  "current_transport_status": "OK",
+  "current_transport_state": "PAUSED_PLAYBACK",
+  "current_transport_speed": "1"
+ },
+ "track": {
+  "title": "Numb / Encore",
+  "artist": "JAŸ-Z",
+  "album": "Numb / Encore: MTV Ultimate Mash-Ups Presents Collision Course",
+  "album_art": "http://192.168.1.209:1400/getaa?s=1&u=x-sonos-spotify%3aspotify%253atrack%253a5sNESr6pQfIhL3krM8CtZn%3fsid%3d12%26flags%3d8232%26sn%3d2",
+  "position": "0:03:02",
+  "playlist_position": "21",
+  "duration": "0:03:25",
+  "uri": "x-sonos-spotify:spotify%3atrack%3a5sNESr6pQfIhL3krM8CtZn?sid=12&flags=8232&sn=2",
+  "metadata": "<DIDL-Lite xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\" xmlns:r=\"urn:schemas-rinconnetworks-com:metadata-1-0/\" xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\"><item id=\"-1\" parentID=\"-1\" restricted=\"true\"><res protocolInfo=\"sonos.com-spotify:*:audio/x-spotify:*\" duration=\"0:03:25\">x-sonos-spotify:spotify%3atrack%3a5sNESr6pQfIhL3krM8CtZn?sid=12&amp;flags=8232&amp;sn=2</res><r:streamContent></r:streamContent><upnp:albumArtURI>/getaa?s=1&amp;u=x-sonos-spotify%3aspotify%253atrack%253a5sNESr6pQfIhL3krM8CtZn%3fsid%3d12%26flags%3d8232%26sn%3d2</upnp:albumArtURI><dc:title>Numb / Encore</dc:title><upnp:class>object.item.audioItem.musicTrack</upnp:class><dc:creator>JAŸ-Z</dc:creator><upnp:album>Numb / Encore: MTV Ultimate Mash-Ups Presents Collision Course</upnp:album><r:tags>1</r:tags></item></DIDL-Lite>"
+ },
+ "group": [
+  "Hifi"
+ ],
+ "speaker_info": {
+  "zone_name": "Hifi",
+  "software_version": "98.1-83231",
+  "hardware_version": "1.29.1.9-1.2",
+  "model_number": "S23",
+  "model_name": "Sonos Port",
+  "display_version": "27.5"
+ }
+}

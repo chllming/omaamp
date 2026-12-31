@@ -1,0 +1,16 @@
+Omaamp for macOS (Apple Silicon, macOS 13 or newer)
+
+1. Drag Omaamp onto the Applications folder.
+2. Open it from Applications.
+
+   If macOS says it cannot check Omaamp: this build is not signed with an Apple Developer ID.
+   Press Done, open System Settings > Privacy & Security, scroll down and press "Open Anyway".
+   macOS asks once.
+
+3. Omaamp shows "connect spotify" with three steps. About two minutes, once. Needs Spotify Premium.
+   Already using Omaamp on another computer? Use the same Client ID.
+
+macOS asks whether Omaamp may find devices on your network: that is for KEF and Sonos speakers.
+
+To remove it: move Omaamp to the Trash. Settings and sign-in are in
+~/Library/Application Support/omaamp and ~/Library/Caches/omaamp.

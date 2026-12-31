@@ -1,0 +1,12 @@
+# Omaamp engine config: the embedded cliamp's own config.toml.
+# Lives in ~/.config/omaamp/engine/ and is separate from ~/.config/cliamp, so a
+# cliamp you run yourself never shares Omaamp's socket, credentials or quota.
+# Full option list: https://github.com/bjarneo/cliamp/blob/main/config.toml.example
+
+provider = "spotify"
+
+# Spotify (requires Premium). Omaamp's Connect Spotify page writes client_id
+# here: the Client ID of your own Spotify app (redirect URIs
+# http://127.0.0.1:19872/login and http://127.0.0.1:19873/callback).
+[spotify]
+bitrate = 320

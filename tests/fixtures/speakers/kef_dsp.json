@@ -1,0 +1,280 @@
+{
+ "profile": {
+  "profile_name": "",
+  "profile_id": "",
+  "expert_mode": false,
+  "balance": 0,
+  "desk_mode": false,
+  "desk_mode_setting": -3,
+  "wall_mode": false,
+  "wall_mode_setting": -3,
+  "wall_mounted": false,
+  "phase_correction": true,
+  "treble": 0,
+  "high_pass_mode": false,
+  "high_pass_freq": 95,
+  "sub_out_low_pass_freq": 80,
+  "subwoofer_gain": 0,
+  "subwoofer_polarity": "normal",
+  "subwoofer_preset": "custom",
+  "subwoofer_count": 0,
+  "sub_stereo": false,
+  "audio_polarity": "normal",
+  "is_kw1": false,
+  "bass_extension": "standard",
+  "subwoofer_out": true,
+  "sound_profile": "default",
+  "version": 2,
+  "extra": {
+   "isEqMode": false,
+   "dialogueMode": false,
+   "wirelessSub": "none"
+  },
+  "extra_dsp": {}
+ },
+ "ranges": {
+  "balance": {
+   "minimum": -30.0,
+   "maximum": 30.0,
+   "step": 1.0,
+   "default": 0.0
+  },
+  "desk_mode_setting": {
+   "minimum": -10.0,
+   "maximum": 0.0,
+   "step": 0.5,
+   "default": -3.0
+  },
+  "wall_mode_setting": {
+   "minimum": -10.0,
+   "maximum": 0.0,
+   "step": 0.5,
+   "default": -3.0
+  },
+  "treble": {
+   "minimum": -3.0,
+   "maximum": 3.0,
+   "step": 0.25,
+   "default": 0.0
+  },
+  "high_pass_freq": {
+   "minimum": 50.0,
+   "maximum": 120.0,
+   "step": 2.5,
+   "default": 95.0
+  },
+  "sub_out_low_pass_freq": {
+   "minimum": 40.0,
+   "maximum": 250.0,
+   "step": 2.5,
+   "default": 80.0
+  },
+  "subwoofer_gain": {
+   "minimum": -10.0,
+   "maximum": 10.0,
+   "step": 1.0,
+   "default": 0.0
+  },
+  "subwoofer_count": {
+   "minimum": 0.0,
+   "maximum": 2.0,
+   "step": 1.0,
+   "default": 0.0
+  }
+ },
+ "descriptors": {
+  "balance": {
+   "name": "balance",
+   "format": "range",
+   "default": 0,
+   "range": {
+    "minimum": -30.0,
+    "maximum": 30.0,
+    "step": 1.0,
+    "default": 0.0
+   },
+   "choices": []
+  },
+  "deskModeSetting": {
+   "name": "deskModeSetting",
+   "format": "range",
+   "default": -3,
+   "range": {
+    "minimum": -10.0,
+    "maximum": 0.0,
+    "step": 0.5,
+    "default": -3.0
+   },
+   "choices": []
+  },
+  "wallModeSetting": {
+   "name": "wallModeSetting",
+   "format": "range",
+   "default": -3,
+   "range": {
+    "minimum": -10.0,
+    "maximum": 0.0,
+    "step": 0.5,
+    "default": -3.0
+   },
+   "choices": []
+  },
+  "trebleAmount": {
+   "name": "trebleAmount",
+   "format": "range",
+   "default": 0,
+   "range": {
+    "minimum": -3.0,
+    "maximum": 3.0,
+    "step": 0.25,
+    "default": 0.0
+   },
+   "choices": []
+  },
+  "highPassModeFreq": {
+   "name": "highPassModeFreq",
+   "format": "range",
+   "default": 95,
+   "range": {
+    "minimum": 50.0,
+    "maximum": 120.0,
+    "step": 2.5,
+    "default": 95.0
+   },
+   "choices": []
+  },
+  "subOutLPFreq": {
+   "name": "subOutLPFreq",
+   "format": "range",
+   "default": 80,
+   "range": {
+    "minimum": 40.0,
+    "maximum": 250.0,
+    "step": 2.5,
+    "default": 80.0
+   },
+   "choices": []
+  },
+  "subwooferGain": {
+   "name": "subwooferGain",
+   "format": "range",
+   "default": 0,
+   "range": {
+    "minimum": -10.0,
+    "maximum": 10.0,
+    "step": 1.0,
+    "default": 0.0
+   },
+   "choices": []
+  },
+  "subwooferCount": {
+   "name": "subwooferCount",
+   "format": "range",
+   "default": 0,
+   "range": {
+    "minimum": 0.0,
+    "maximum": 2.0,
+    "step": 1.0,
+    "default": 0.0
+   },
+   "choices": []
+  },
+  "deskMode": {
+   "name": "deskMode",
+   "format": "boolean",
+   "default": false,
+   "range": null,
+   "choices": []
+  },
+  "wallMode": {
+   "name": "wallMode",
+   "format": "boolean",
+   "default": false,
+   "range": null,
+   "choices": []
+  },
+  "phaseCorrection": {
+   "name": "phaseCorrection",
+   "format": "boolean",
+   "default": true,
+   "range": null,
+   "choices": []
+  },
+  "highPassMode": {
+   "name": "highPassMode",
+   "format": "boolean",
+   "default": false,
+   "range": null,
+   "choices": []
+  },
+  "subwooferPolarity": {
+   "name": "subwooferPolarity",
+   "format": "stringList",
+   "default": "normal",
+   "range": null,
+   "choices": [
+    "normal",
+    "inverted"
+   ]
+  },
+  "bassExtension": {
+   "name": "bassExtension",
+   "format": "stringList",
+   "default": "standard",
+   "range": null,
+   "choices": [
+    "standard",
+    "extra",
+    "less"
+   ]
+  },
+  "subwooferPreset": {
+   "name": "subwooferPreset",
+   "format": "stringList",
+   "default": "custom",
+   "range": null,
+   "choices": [
+    "custom",
+    "other",
+    "kc62",
+    "kf92",
+    "kube8b",
+    "kube10b",
+    "kube12b",
+    "t2",
+    "kube15mie"
+   ]
+  },
+  "isKW1": {
+   "name": "isKW1",
+   "format": "boolean",
+   "default": false,
+   "range": null,
+   "choices": []
+  },
+  "audioPolarity": {
+   "name": "audioPolarity",
+   "format": "stringList",
+   "default": "normal",
+   "range": null,
+   "choices": [
+    "normal",
+    "inverted"
+   ]
+  },
+  "dialogueMode": {
+   "name": "dialogueMode",
+   "format": "boolean",
+   "default": false,
+   "range": null,
+   "choices": []
+  },
+  "subwooferOut": {
+   "name": "subwooferOut",
+   "format": "boolean",
+   "default": true,
+   "range": null,
+   "choices": []
+  }
+ }
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Omaamp call guard (pause music while you're on a call)
+Documentation=https://github.com/chllming/omaamp
+# Started by the Omaamp window (Spotify Connect mode) or with the engine.
+PartOf=omaamp-engine.service
+After=omaamp-engine.service pipewire-pulse.service
+
+[Service]
+Type=simple
+ExecStart=@OMAAMP_BIN@ callguard
+Restart=on-failure
+RestartSec=3

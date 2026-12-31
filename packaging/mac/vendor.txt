@@ -1,0 +1,6 @@
+# The wheels of ../vendor.txt that hold compiled code, for Apple Silicon: name version url sha256. Same versions.
+# And what wgpu needs only here.
+freetype_py 2.5.1 https://files.pythonhosted.org/packages/38/a8/258dd138ebe60c79cd8cfaa6d021599208a33f0175a5e29b01f60c9ab2c7/freetype_py-2.5.1-py3-none-macosx_10_9_universal2.whl d01ded2557694f06aa0413f3400c0c0b2b5ebcaabeef7aaf3d756be44f51e90b
+uharfbuzz 0.57.0 https://files.pythonhosted.org/packages/72/8e/334849c356e47c939e835c45f163e1ce51477f77a28efc872ee0b41353fb/uharfbuzz-0.57.0-cp311-abi3-macosx_10_9_universal2.whl e3901acbed68995516ba272bb3ff3777adb07d832b328941da7915dd6cd145fd
+wgpu 0.33.0 https://files.pythonhosted.org/packages/94/36/b5652fa7e44e33ac476b2a74a2236bbe69fd6d712056dc717db4ff28120a/wgpu-0.33.0-py3-none-macosx_11_0_arm64.whl ab0e1da941ca6b7a06f3ff28863045d4ca2122d0b176eb81b0ed4503f2b7a4c1
+rubicon_objc 0.6.0 https://files.pythonhosted.org/packages/24/4c/2874df767ccfc7eadfe424d332aa5a2b0fc18ff0d153eed2f6e264c77c16/rubicon_objc-0.6.0-py3-none-any.whl 0b6f34a3c057ba508644a38c397b5307080f9d9cf516dad6d875e4f44c930422

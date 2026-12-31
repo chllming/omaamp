@@ -1,0 +1,33 @@
+{
+  "type": "queue_changed",
+  "previous": [
+    {
+      "uid": "spotify:track:syntheticPriorTrack001",
+      "source": "context",
+      "item": {"uri": "spotify:track:syntheticPriorTrack001", "entity_type": "track", "decorations": {}}
+    }
+  ],
+  "upcoming": [
+    {
+      "uid": "spotify:track:syntheticLaterTrack001",
+      "source": "queue",
+      "item": {
+        "uri": "spotify:track:syntheticLaterTrack001",
+        "entity_type": "track",
+        "decorations": {"identity": {"name": "Daybreak"}, "playback": {"duration_ms": 154000}}
+      }
+    },
+    {
+      "uid": "spotify:episode:syntheticEpisode000001",
+      "source": "autoplay",
+      "item": {
+        "uri": "spotify:episode:syntheticEpisode000001",
+        "entity_type": "episode",
+        "decorations": {
+          "identity": {"name": "Episode one"},
+          "parent": {"entity": {"entity_type": "show", "decorations": {"identity": {"name": "Sample show"}}}}
+        }
+      }
+    }
+  ]
+}

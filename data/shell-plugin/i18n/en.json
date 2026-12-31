@@ -1,0 +1,22 @@
+{
+  "player.closed": "Omaamp isn't running",
+  "player.empty": "Nothing playing",
+  "player.start": "Start Omaamp",
+  "player.open": "Open Omaamp",
+  "speakers.title": "Speakers",
+  "speakers.current": "Speakers · %1",
+  "speakers.empty": "No speakers available",
+  "speakers.offline": "%1 (offline)",
+  "volume.percent": "%1%",
+  "volume.amp": "Use the amplifier for volume",
+  "volume.unknown": "Volume unavailable",
+  "control.failed": "Omaamp couldn't apply that change",
+  "calls.pause": "Pause on calls",
+  "calls.lower": "Lower volume on calls",
+  "calls.off": "Call control off",
+  "calls.paused": "Paused for a call",
+  "calls.resume": "Playback will resume after the call.",
+  "calls.lowered": "Volume lowered for a call",
+  "calls.mic": "Microphone in use",
+  "calls.app": "%1 · %2"
+}

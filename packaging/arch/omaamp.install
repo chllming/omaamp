@@ -1,0 +1,17 @@
+post_install() {
+  echo ">> Omaamp installed. Run this once as your own user (not root):"
+  echo ">>     omaamp setup"
+  echo ">> It adds the Hyprland window rule, Super+Shift+M and the bar widget."
+  echo ">> Check the setup any time:   omaamp doctor"
+}
+
+post_upgrade() {
+  echo ">> Omaamp upgraded. Run once as your user to refresh the Hyprland rule and"
+  echo ">> the bar widget:   omaamp setup"
+  echo ">> If music is playing, the engine picks up changes on its next start."
+  echo ">> Check the setup any time:   omaamp doctor"
+}
+
+pre_remove() {
+  echo ">> To undo the Hyprland integration too, run as your user: omaamp setup --remove"
+}

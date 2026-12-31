@@ -1,0 +1,40 @@
+{
+  "type": "playback_state",
+  "status": "playing",
+  "item": {
+    "uri": "spotify:track:syntheticFirstTrack001",
+    "entity_type": "track",
+    "decorations": {
+      "identity": {"name": "First light"},
+      "visual_identity": {
+        "cover": [
+          {"url": "https://i.scdn.co/image/synthetic-large", "size": "large"},
+          {"url": "https://i.scdn.co/image/synthetic-xlarge", "size": "xlarge"},
+          {"url": "https://i.scdn.co/image/synthetic-small", "size": "small"}
+        ]
+      },
+      "parent": {
+        "entity": {
+          "uri": "spotify:album:syntheticFirstAlbum001",
+          "entity_type": "album",
+          "decorations": {"identity": {"name": "Northbound"}}
+        }
+      },
+      "creators": [
+        {"entity": {"entity_type": "artist", "decorations": {"identity": {"name": "Example band"}}}},
+        {"entity": {"entity_type": "artist", "decorations": {"identity": {"name": "Sample guest"}}}}
+      ],
+      "playback": {"duration_ms": 192500, "content_ratings": []}
+    }
+  },
+  "context": {
+    "uri": "spotify:album:syntheticFirstAlbum001",
+    "entity_type": "album",
+    "decorations": {"identity": {"name": "Northbound"}}
+  },
+  "position": {"position_ms": 36700, "timestamp_ms": 1700000000000, "speed": 1.0},
+  "volume": 24,
+  "is_active": true,
+  "options": {"shuffle": true, "repeat": "context", "playback_speed": 1.0, "modes": {}},
+  "available_actions": {"seek": {}, "pause": {}, "skip_next": {}, "set_repeat": {}}
+}

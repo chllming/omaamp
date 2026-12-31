@@ -1,0 +1,18 @@
+[Unit]
+Description=Omaamp engine (embedded cliamp, headless)
+Documentation=https://github.com/chllming/omaamp
+After=pipewire.service pipewire-pulse.service wireplumber.service
+Wants=omaamp-callguard.service
+
+[Service]
+Type=simple
+ExecStart=@OMAAMP_ENGINE@
+# cliamp saves its resume position on SIGTERM.
+KillSignal=SIGTERM
+TimeoutStopSec=5
+Restart=on-failure
+RestartSec=2
+
+# Started on demand by Omaamp, not at login: music should not start itself.
+[Install]
+WantedBy=default.target

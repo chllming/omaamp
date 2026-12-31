@@ -1,0 +1,16 @@
+[
+  {
+    "type": "track_changed",
+    "item": {
+      "uri": "spotify:track:syntheticLaterTrack001",
+      "entity_type": "track",
+      "decorations": {"identity": {"name": "Daybreak"}, "playback": {"duration_ms": 154000}}
+    }
+  },
+  {"type": "volume_changed", "volume": 19},
+  {"type": "options_changed", "options": {"shuffle": false, "repeat": "track", "playback_speed": 1.0}},
+  {"type": "context_changed", "context": {"uri": "", "entity_type": "", "decorations": {}}},
+  {"type": "playback_changed", "status": "paused"},
+  {"type": "position_sync", "position": {"position_ms": 1250, "timestamp_ms": 1700000004500, "speed": 0.0}},
+  {"type": "device_changed", "is_active": false, "device_name": "Synthetic (Omaamp)"}
+]

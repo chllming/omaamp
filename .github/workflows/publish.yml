@@ -1,0 +1,21 @@
+# Publishing a GitHub release puts its npm packages on npm. They were built and signed before (tools/release.sh): the key
+# that Omaamp trusts is on the maintainer's computer and not here, so neither GitHub nor npm alone can reach users.
+name: Publish to npm
+on:
+  release: { types: [published] }
+permissions: { contents: read, id-token: write } # id-token: npm's trusted publishing, no token stored anywhere
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    environment: npm
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+      NPM_CONFIG_PROVENANCE: "false" # they were not built here, so it must not say so
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
+      - run: gh release download "$TAG" --pattern '*.tgz' --dir npm-packages --repo "$GITHUB_REPOSITORY"
+      - run: tools/publish-npm.sh npm-packages "${TAG#v}"

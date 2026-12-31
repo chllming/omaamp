@@ -1,0 +1,39 @@
+--- a/mediactl/service_linux.go
++++ b/mediactl/service_linux.go
+@@ -4,6 +4,7 @@
+ 
+ import (
+ 	"fmt"
++	"os"
+ 	"sync"
+ 	"time"
+ 
+@@ -135,7 +136,17 @@
+ 		return nil, fmt.Errorf("mpris: session bus: %w", err)
+ 	}
+ 
+-	reply, err := conn.RequestName("org.mpris.MediaPlayer2.cliamp",
++	// Omaamp: an embedding app can claim its own MPRIS name and identity so
++	// its engine never collides with a separately run cliamp.
++	busName := "cliamp"
++	if v := os.Getenv("CLIAMP_MPRIS_NAME"); v != "" {
++		busName = v
++	}
++	identity := "Cliamp"
++	if v := os.Getenv("CLIAMP_MPRIS_IDENTITY"); v != "" {
++		identity = v
++	}
++	reply, err := conn.RequestName("org.mpris.MediaPlayer2."+busName,
+ 		dbus.NameFlagDoNotQueue)
+ 	if err != nil {
+ 		conn.Close()
+@@ -167,7 +178,8 @@
+ 
+ 	propsSpec := map[string]map[string]*prop.Prop{
+ 		"org.mpris.MediaPlayer2": {
+-			"Identity":            {Value: "Cliamp", Writable: false, Emit: prop.EmitTrue},
++			"Identity":            {Value: identity, Writable: false, Emit: prop.EmitTrue},
++			"DesktopEntry":        {Value: os.Getenv("CLIAMP_MPRIS_DESKTOP"), Writable: false, Emit: prop.EmitTrue},
+ 			"CanQuit":             {Value: true, Writable: false, Emit: prop.EmitTrue},
+ 			"CanRaise":            {Value: false, Writable: false, Emit: prop.EmitTrue},
+ 			"HasTrackList":        {Value: false, Writable: false, Emit: prop.EmitTrue},

@@ -1,0 +1,14 @@
+[Unit]
+Description=Omaamp local Spotify player
+After=pipewire.service wireplumber.service
+ConditionPathExists=%E/omaamp/soloist.env
+ConditionFileIsExecutable=/usr/bin/soloist
+
+[Service]
+ExecStart=@OMAAMP_BIN@ soloist-run
+UMask=0077
+Restart=no
+LimitCORE=0
+
+[Install]
+WantedBy=default.target

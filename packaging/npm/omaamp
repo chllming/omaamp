@@ -1,0 +1,5 @@
+#!/bin/sh
+# Omaamp from npm: this version's own folder, wherever it is.
+here="$(dirname "$(dirname "$(readlink -f "$0")")")"
+export PYTHONPATH="$here/lib/omaamp"
+exec /usr/bin/python3 -P -m omaamp "$@" # -P: never import from the cwd

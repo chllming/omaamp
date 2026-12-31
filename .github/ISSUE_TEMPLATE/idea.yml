@@ -1,0 +1,7 @@
+name: An idea
+description: Something Omaamp could do
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What would you like to do, description: "The situation first, then how you would like it to work." }
+    validations: { required: true }

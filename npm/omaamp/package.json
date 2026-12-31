@@ -1,0 +1,15 @@
+{
+  "name": "omaamp",
+  "version": "0.0.0",
+  "description": "A Spotify player with a live 3D scene, for Omarchy and macOS. Installs itself and keeps itself up to date.",
+  "bin": { "omaamp": "bin/omaamp.js" },
+  "files": ["bin", "README.md", "LICENSE", "THIRD-PARTY.md"],
+  "engines": { "node": ">=18" },
+  "os": ["linux", "darwin"],
+  "license": "MIT",
+  "author": "Christian Lanng",
+  "homepage": "https://github.com/chllming/omaamp#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/chllming/omaamp.git", "directory": "npm/omaamp" },
+  "bugs": "https://github.com/chllming/omaamp/issues",
+  "keywords": ["spotify", "music", "player", "visualizer", "omarchy", "hyprland", "macos"]
+}

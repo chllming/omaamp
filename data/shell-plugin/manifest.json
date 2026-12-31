@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "christianlanng.omaamp",
+  "name": "Omaamp",
+  "version": "1.5.0",
+  "author": "Christian Lanng",
+  "description": "Control playback, speakers, volume and calls from the bar",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Omaamp",
+    "description": "Now playing, speaker selection, volume and call status",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

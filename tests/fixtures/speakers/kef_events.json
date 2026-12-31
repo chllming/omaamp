@@ -1,0 +1,39 @@
+[
+ {
+  "t": 0.19,
+  "state": {
+   "status": "standby",
+   "source": "standby",
+   "volume": 29,
+   "muted": false,
+   "play_mode": "normal",
+   "player": {
+    "state": "stopped",
+    "track": null,
+    "controls": {
+     "pause": false,
+     "next": false,
+     "previous": false,
+     "seek": false,
+     "play_modes": "frozenset()"
+    },
+    "raw": {
+     "keepActive": false,
+     "mediaRoles": {},
+     "streamerError": {},
+     "state": "stopped",
+     "playId": {
+      "systemMemberId": "lsxlite-00000000-0000-4000-8000-000000000001",
+      "timestamp": 3147972865
+     },
+     "error": "",
+     "trackRoles": {}
+    }
+   },
+   "position_ms": null,
+   "position_updated_at": null,
+   "name": "LSX II LT-1a2b3c",
+   "extra": {}
+  }
+ }
+]

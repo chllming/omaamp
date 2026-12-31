@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Omaamp
+GenericName=Music Player
+Comment=Spotify player for Omarchy: flat tiles over a live 3D scene
+Exec=@OMAAMP_BIN@
+Icon=omaamp
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=spotify;music;visualizer;player;cliamp;
+StartupWMClass=christianlanng.Omaamp

@@ -1,0 +1,20 @@
+name: Test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  omarchy:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: What the package depends on
+        run: pacman -Syu --noconfirm --needed git nodejs npm openssl unzip python python-gobject python-cairo gtk4 pango glib2 xz
+          python-numpy python-aiohttp python-urllib3 python-requests python-xmltodict python-ifaddr python-appdirs python-lxml
+          python-cffi python-hsluv python-jinja vulkan-icd-loader vulkan-swrast avahi pipewire libpulse hicolor-icon-theme
+          ttf-jetbrains-mono-nerd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: tools/fetch-vendor.sh
+      - run: useradd -m tester && chown -R tester . && runuser -u tester -- tools/test.sh # Omaamp refuses to run as root
+      - run: node --check npm/omaamp/bin/omaamp.js

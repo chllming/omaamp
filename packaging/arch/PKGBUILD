@@ -1,0 +1,161 @@
+# Maintainer: Christian Lanng
+#
+# Omaamp: a Spotify player for Omarchy with a 3D scene, and its own embedded
+# cliamp engine (pinned, patched for its own MPRIS name) and user service.
+# Build with tools/build-package.sh from the repository root.
+
+pkgname=omaamp
+pkgver=1.5.0
+pkgrel=1
+_cliamp_ver=2.0.1
+_kef_ver=1.0.1
+_soco_ver=0.33.0
+pkgdesc="Spotify player for Omarchy: flat tiles over a live 3D scene, in your theme"
+arch=('x86_64')
+url="https://github.com/chllming/omaamp"
+license=('MIT' 'GPL-3.0-only' 'BSD-2-Clause' 'BSD-3-Clause' 'Apache-2.0')
+depends=(
+  'python' 'python-gobject' 'python-cairo' 'gtk4' 'pango' 'glib2'
+  'alsa-lib' 'flac' 'libvorbis' 'libogg' 'mpg123' 'ffmpeg'
+  'hicolor-icon-theme' 'xdg-utils' 'systemd' 'libpulse'
+  'python-numpy' 'pipewire' 'pipewire-audio' 'pipewire-zeroconf'
+  # vendored speaker libraries (pykefcontrol: KEF; SoCo: Sonos) and what they import
+  'python-aiohttp' 'python-urllib3' 'python-requests' 'python-xmltodict' 'python-ifaddr' 'python-appdirs'
+  'python-lxml' 'avahi'
+  # what the vendored 3D engine imports (pygfx on wgpu: Vulkan)
+  'python-cffi' 'python-hsluv' 'python-jinja' 'vulkan-icd-loader'
+)
+makedepends=('go' 'git' 'gcc' 'pkgconf')
+optdepends=(
+  'spotify-soloist-bin: optional local Spotify Connect player'
+  'yt-dlp: YouTube and SoundCloud sources in the engine'
+  'hyprland: window rule and Super+Shift+M via `omaamp setup`'
+)
+options=('!lto' '!debug')
+install=omaamp.install
+source=(
+  "omaamp-${pkgver}.tar.gz"
+  "cliamp-${_cliamp_ver}.tar.gz::https://github.com/bjarneo/cliamp/archive/refs/tags/v${_cliamp_ver}.tar.gz"
+  "cliamp-mpris-env.patch"
+  # Same pins as packaging/vendor.txt (tests/test_packaging.py keeps them equal)
+  "https://files.pythonhosted.org/packages/dd/91/98d9d864570739da8c93b60a23af91c2f0305ce7d507a0f09203ba3de456/pykefcontrol-1.0.1-py3-none-any.whl"
+  "https://files.pythonhosted.org/packages/a1/b9/69fc7f7e6b249ccf4b911a10ae822903122ff4dc0088bad2bcdc75683561/soco-0.33.0-py3-none-any.whl"
+  "https://files.pythonhosted.org/packages/b6/36/853cad240ec63e21a37a512ee19c896b655ce1772d803a3dd80fccfe63fe/freetype_py-2.5.1-py3-none-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl"
+  "https://files.pythonhosted.org/packages/ea/e7/1408ef7e5b9a7e5f5df4913ed5f558c4552c0bad993c8fc888b6d6963e52/pygfx-0.18.0-py3-none-any.whl"
+  "https://files.pythonhosted.org/packages/74/cb/3027a83504373499adb52656b23fad19fc1c534517fe8c0780b70da8b899/pylinalg-0.6.8-py3-none-any.whl"
+  "https://files.pythonhosted.org/packages/ba/f1/983996676dc44d5a679121e0ef648071cf19969524f49ca1c3fcce7fad32/rendercanvas-3.1.2-py3-none-any.whl"
+  "https://files.pythonhosted.org/packages/be/b7/b94c52e9903da0ebe2cd20874f09770fd1217cf99859bb7e401f552c600c/uharfbuzz-0.57.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+  "https://files.pythonhosted.org/packages/2b/c6/67fcf94c78fd6006529887b43ca99e6ecbdbfb6df100cd4d85b4627402ac/wgpu-0.33.0-py3-none-manylinux_2_28_x86_64.whl"
+)
+noextract=("pykefcontrol-1.0.1-py3-none-any.whl" "soco-0.33.0-py3-none-any.whl"
+           "freetype_py-2.5.1-py3-none-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl"
+           "pygfx-0.18.0-py3-none-any.whl"
+           "pylinalg-0.6.8-py3-none-any.whl"
+           "rendercanvas-3.1.2-py3-none-any.whl"
+           "uharfbuzz-0.57.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+           "wgpu-0.33.0-py3-none-manylinux_2_28_x86_64.whl")
+sha256sums=('SKIP'
+            '2c5885665dba5ed2e8dc156bce64751199a92efed7f63959c65e985759b73732'
+            'SKIP'
+            'd2afee3d33ef6b147668528ff64e892366b440c4dc572a1612f0209391777124'
+            '42516c9131c257427041012b3c831874fa4b23e9e1f84c9ee6d1b70c1171081d'
+            '289b443547e03a4f85302e3ac91376838e0d11636050166662a4f75e3087ed0b'
+            'cafd20d337bc34ba843559b43423aecab9d0315d0600810106040bdf91353a7c'
+            'b8e1c5f03384d5e72e59808eac413ff91e415b5284d93b684dd3397f9a8d0f44'
+            '085388dc508a394fe517c1571e5fbccee4280724b19830a30a2248382b0dc329'
+            '72b5251e81fbde5e398ecd5d618c521be8cfde42f281d569e47ab9c9a5e669fe'
+            '5e13ce9f94350f7c70de9edb0fd2843dd38f474fac5aaaca01611ef6dc011c96')
+
+prepare() {
+  cd "cliamp-${_cliamp_ver}"
+  patch -Np1 -i "${srcdir}/cliamp-mpris-env.patch"
+  export GOPATH="${srcdir}/gopath" GOFLAGS="-modcacherw"
+  go mod download
+}
+
+build() {
+  cd "cliamp-${_cliamp_ver}"
+  export GOPATH="${srcdir}/gopath"
+  # go-librespot decodes FLAC/MP3/Vorbis through cgo (libflac, mpg123, libvorbis).
+  export CGO_ENABLED=1
+  export CGO_CPPFLAGS="${CPPFLAGS}" CGO_CFLAGS="${CFLAGS}" CGO_CXXFLAGS="${CXXFLAGS}" CGO_LDFLAGS="${LDFLAGS}"
+  export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+  go build -ldflags "-linkmode=external -s -w -X main.version=v${_cliamp_ver}" -o cliamp .
+}
+
+check() {
+  cd "omaamp-${pkgver}"
+  tools/test.sh
+  "${srcdir}/cliamp-${_cliamp_ver}/cliamp" --version
+}
+
+package() {
+  cd "omaamp-${pkgver}"
+  local lib="${pkgdir}/usr/lib/omaamp"
+  local share="${pkgdir}/usr/share/omaamp"
+
+  # Application (private Python package) and launchers
+  install -d "${lib}"
+  cp -r omaamp "${lib}/omaamp"
+  find "${lib}" -name '__pycache__' -prune -exec rm -rf {} +
+  python -m compileall -q -d /usr/lib/omaamp "${lib}/omaamp"
+
+  # Vendored speaker libraries and the 3D engine, pinned wheels unpacked as they are
+  install -d "${lib}/vendor"
+  local whl
+  for whl in "${noextract[@]}"; do
+    python -I -m zipfile -e "${srcdir}/${whl}" "${lib}/vendor"
+  done
+  python -m compileall -q -d /usr/lib/omaamp/vendor "${lib}/vendor"
+  install -Dm755 /dev/stdin "${pkgdir}/usr/bin/omaamp" <<'EOF'
+#!/bin/sh
+export PYTHONPATH="/usr/lib/omaamp${PYTHONPATH:+:$PYTHONPATH}"
+exec /usr/bin/python3 -P -m omaamp "$@"  # -P: never import from the cwd
+EOF
+
+  sed 's|@OMAAMP_BIN@|/usr/bin/omaamp|' data/omaamp-soloist.service |
+    install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/user/omaamp-soloist.service"
+
+  # Embedded engine: pinned cliamp + wrapper + user service
+  install -Dm755 "${srcdir}/cliamp-${_cliamp_ver}/cliamp" "${lib}/cliamp"
+  install -Dm755 bin/omaamp-engine "${lib}/omaamp-engine"
+  sed 's|@OMAAMP_ENGINE@|/usr/lib/omaamp/omaamp-engine|' data/omaamp-engine.service |
+    install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/user/omaamp-engine.service"
+  sed 's|@OMAAMP_BIN@|/usr/bin/omaamp|' data/omaamp-callguard.service |
+    install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/user/omaamp-callguard.service"
+
+  # Shared data: engine config template and the Hyprland module template
+  install -Dm644 data/engine-config.toml "${share}/engine-config.toml"
+  install -Dm644 data/hypr/omaamp.lua "${share}/hypr/omaamp.lua"
+  install -Dm644 data/omaamp.svg "${share}/omaamp.svg"
+  install -Dm644 data/christianlanng.Omaamp.desktop "${share}/christianlanng.Omaamp.desktop"
+  install -Dm644 data/omaamp-engine.service "${share}/omaamp-engine.service"
+  install -Dm644 data/omaamp-callguard.service "${share}/omaamp-callguard.service"
+  install -Dm644 data/omaamp-soloist.service "${share}/omaamp-soloist.service"
+
+  # Omarchy bar widget (linked into ~/.config/omarchy/plugins by `omaamp setup`)
+  install -Dm644 -t "${share}/shell-plugin" data/shell-plugin/manifest.json data/shell-plugin/BarWidget.qml
+  install -Dm644 -t "${share}/shell-plugin/i18n" data/shell-plugin/i18n/en.json
+
+  # Desktop integration
+  sed 's|@OMAAMP_BIN@|/usr/bin/omaamp|' data/christianlanng.Omaamp.desktop |
+    install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/christianlanng.Omaamp.desktop"
+  install -Dm644 data/omaamp.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/omaamp.svg"
+
+  # Licenses: Omaamp, the embedded cliamp (MIT)
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 THIRD-PARTY.md "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY.md"
+  install -Dm644 "${srcdir}/cliamp-${_cliamp_ver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/cliamp-LICENSE"
+  install -Dm644 "${srcdir}"/gopath/pkg/mod/github.com/devgianlu/go-librespot@*/LICENSE \
+    "${pkgdir}/usr/share/licenses/${pkgname}/go-librespot-LICENSE"
+  install -Dm644 packaging/arch/cliamp-mpris-env.patch "${pkgdir}/usr/share/licenses/${pkgname}/cliamp-mpris-env.patch"
+  install -Dm644 "${lib}"/vendor/pykefcontrol-${_kef_ver}.dist-info/licenses/LICENSE \
+    "${pkgdir}/usr/share/licenses/${pkgname}/pykefcontrol-LICENSE"
+  install -Dm644 "${lib}"/vendor/soco-${_soco_ver}.dist-info/licenses/LICENSE.rst \
+    "${pkgdir}/usr/share/licenses/${pkgname}/soco-LICENSE.rst"
+  for whl in freetype_py pygfx pylinalg rendercanvas uharfbuzz wgpu; do
+    install -Dm644 "$(find "${lib}/vendor" -path "*/${whl}-*.dist-info/*" -name 'LICENSE*' -type f | head -1)" \
+      "${pkgdir}/usr/share/licenses/${pkgname}/${whl}-LICENSE"
+  done
+  install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+}

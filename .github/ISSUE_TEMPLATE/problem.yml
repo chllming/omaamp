@@ -1,0 +1,18 @@
+name: Something does not work
+description: What you did, what happened, and what Omaamp's own check says
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What you did, what you expected, what you got." }
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes:
+      label: omaamp doctor
+      description: "The output of `omaamp doctor` (on a Mac: /Applications/Omaamp.app/Contents/MacOS/Omaamp doctor). It names your speakers; change what you would rather not show."
+      render: text
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version and system, placeholder: "omaamp 1.5.0, Omarchy 4.0.4" }
+    validations: { required: true }
