@@ -3,6 +3,7 @@
 #
 #   tools/build-package.sh && tools/build-omarchy-installer.sh
 set -euo pipefail
+umask 022 # others must be able to read what is packed here
 repo="$(git -C "$(dirname "$(readlink -f "$0")")/.." rev-parse --show-toplevel)"
 ver="$(sed -n 's/^pkgver=//p' "$repo/packaging/arch/PKGBUILD")"
 rel="$(sed -n 's/^pkgrel=//p' "$repo/packaging/arch/PKGBUILD")"

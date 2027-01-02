@@ -30,11 +30,13 @@ def visualizer(app):
     def scenes(kin):
         return choices("viz", [(m, viz.MODE_LABELS[m]) for m in kin], now, app.set_viz_mode)
 
-    here, there = (viz.CHILL, viz.PARTY) if app.chill else (viz.PARTY, viz.CHILL)
+    here = viz.kind(now)
+    others = [Submenu(name, scenes(viz.FAMILIES[k])) for k, name in
+              (("party", "Party scenes"), ("concert", "Concerts"), ("chill", "Chill scenes")) if k != here]
     colors = [(k, viz.SCHEME_LABELS[k]) for k in viz.SCHEMES]
-    return [Item("Chill", app.toggle_chill, app.chill, accel="z"), None,
-            *scenes(here), *choices("viz", [("off", "Off")], now, app.set_viz_mode),
-            Submenu("Party scenes" if app.chill else "Chill scenes", scenes(there)), None,
+    return [Item("Chill", app.toggle_chill, app.chill, accel="z"), Item("Concert", app.toggle_concert, app.concert, accel="b"), None,
+            *scenes(viz.FAMILIES[here]), *choices("viz", [("off", "Off")], now, app.set_viz_mode),
+            *others, None,
             Submenu("Colours", choices("colors", colors, app.viz_colors(), app.set_viz_colors)),
             Submenu("Bling", choices("bling", [(0.0, "None"), (0.35, "Some"), (0.7, "Plenty"), (1.0, "All of it")],
                                      app.prefs["bling"], app.set_bling)),

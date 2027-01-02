@@ -6,6 +6,7 @@
 # Packages the committed tree (git archive HEAD). Needs git, makepkg and a Go
 # toolchain: pacman's go, or the newest Go installed by mise.
 set -euo pipefail
+umask 022 # others must be able to read what is packed here
 
 repo="$(git -C "$(dirname "$(readlink -f "$0")")/.." rev-parse --show-toplevel)"
 ver="$(sed -n 's/^pkgver=//p' "$repo/packaging/arch/PKGBUILD")"

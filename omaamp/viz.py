@@ -34,14 +34,18 @@ from . import dsp  # noqa: E402
 
 PARTY = ["bars", "tunnel", "prism", "landscape", "wave", "balls", "orbit", "twister", "waterfall", "scroller", "scope"]
 CHILL = ["lights", "tide", "halo", "lanterns"]  # slow and quiet: nothing in them follows a beat
-MODES = PARTY + CHILL
-# the demo-scene classics and the chill scenes exist in 3D only; without it the nearest flat view stands in
+CONCERT = ["club", "rock", "stadium", "festival", "alien"]  # a stage, a crowd that hears the music, and cameras that cut
+FAMILIES = {"party": PARTY, "concert": CONCERT, "chill": CHILL}
+MODES = PARTY + CHILL + CONCERT
+# the demo-scene classics, the concerts and the chill scenes exist in 3D only; without it the nearest flat view stands in
 FLAT = {"tunnel": "orbit", "landscape": "waterfall", "balls": "prism", "twister": "prism", "scroller": "bars",
-        "lights": "wave", "tide": "waterfall", "halo": "orbit", "lanterns": "bars"}
+        "lights": "wave", "tide": "waterfall", "halo": "orbit", "lanterns": "bars",
+        "club": "bars", "rock": "bars", "stadium": "wave", "festival": "prism", "alien": "orbit"}
 MODE_LABELS = {"bars": "Bars", "prism": "Prism", "wave": "Wave", "orbit": "Orbit", "waterfall": "Waterfall",
                "scope": "Scope", "tunnel": "Dot tunnel", "landscape": "Landscape", "balls": "Vector balls",
                "twister": "Twister", "scroller": "Scroller", "lights": "Northern lights", "tide": "Tide",
-               "halo": "Halo", "lanterns": "Lanterns", "off": "Off"}
+               "halo": "Halo", "lanterns": "Lanterns", "club": "House club", "rock": "Hard rock", "stadium": "Stadium",
+               "festival": "Festival", "alien": "Alien planet", "off": "Off"}
 SCHEMES = ["theme", "neon", "sunset", "fire", "ice", "aurora", "classic", "rainbow", "album"]
 SCHEME_LABELS = {"theme": "Theme", "neon": "Neon", "sunset": "Sunset", "fire": "Fire", "ice": "Ice",
                  "aurora": "Aurora", "classic": "Classic LED", "rainbow": "Rainbow", "album": "Album art"}
@@ -62,9 +66,13 @@ RANGE_DB = 50.0  # dynamic range shown, below the auto-gain reference
 
 # =========================================================================
 # helpers
+def kind(mode: str) -> str:
+    return next((name for name, scenes in FAMILIES.items() if mode in scenes), "party")
+
+
 def family(mode: str) -> list:
     """The scenes that ``v`` and the automatic change step through from here."""
-    return CHILL if mode in CHILL else PARTY
+    return FAMILIES[kind(mode)]
 
 
 def after(mode: str) -> str:

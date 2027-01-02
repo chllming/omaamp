@@ -122,6 +122,12 @@ class SceneClient(unittest.TestCase):
             self.assertLessEqual((round(w * k) + 1) * (round(h * k) + 1) * 4, link.SLOT_BYTES)
 
 
+def concert_beams():
+    from omaamp.scene import concert
+
+    return concert.BEAMS
+
+
 class SceneModes(unittest.TestCase):
     def test_mode_names_match_the_flat_visualizer(self):
         from omaamp import scene as pkg
@@ -183,6 +189,125 @@ class SceneModes(unittest.TestCase):
             self.assertAlmostEqual(float(w.wall.sum()), 1.0, places=6)
             self.assertTrue(np.allclose(w.wbox.sum(0), 1.0))
         self.assertEqual(w.classics.weight.shape[0], len(classics.DOTTED))
+
+    def _small(self, w=96, h=64):
+        from omaamp.devices import libs
+
+        if libs.load("pygfx") is None:
+            self.skipTest("pygfx is not installed")
+        import wgpu
+
+        if not wgpu.gpu.enumerate_adapters_sync():
+            self.skipTest("no GPU")
+        from omaamp.scene import world
+
+        return world.World(w, h, 1.0)
+
+    def _play(self, w, t, seconds, beat=True, fps=30):
+        """A kick twice a second, or soft music without one."""
+        for k in range(int(seconds * fps)):
+            t += 1 / fps
+            bass = (0.9 * np.exp(-(t % 0.5) * 8) if beat else 0.1)
+            w.draw(t, dict(levels=np.full(64, 0.3 + 0.5 * bass), history=np.full((96, 64), 0.4), wave=np.zeros(256), bass=bass))
+        return t
+
+    def test_the_crowd_finds_the_beat_and_gets_out_its_phones_when_it_stops(self):
+        w = self._small()
+        w.go(17, True)
+        t, show = self._play(w, 10.0, 9), w.concert.show
+        self.assertAlmostEqual(60 / show.period, 120, delta=4)
+        self.assertLess(abs((show.beats - t / 0.5 + 0.5) % 1 - 0.5), 0.2)
+        self.assertLess(show.quiet, 0.1)
+        phones, fired = show.moves[7], show.count
+        t = self._play(w, t, 7, beat=False)
+        self.assertGreater(show.quiet, 0.9)
+        self.assertGreater(show.moves[7], phones + 0.3)
+        self._play(w, t, 2)
+        self.assertGreater(show.hype, 0.5)  # the beat is back
+        self.assertGreater(show.count, fired)
+
+    def test_every_camera_stands_outside_the_crowd_and_sees_something(self):
+        from omaamp.scene import concert
+
+        for size in ((96, 64), (48, 110), (200, 50)):
+            w = self._small(*size)
+            w.frame_on(0, 0, *size)
+            t = 10.0
+            for mode in concert.CONCERT:
+                w.go(mode, True)
+                venue = w.concert.venue(mode)
+                for shot in range(len(venue.shots(3.0))):
+                    w.concert.shot, w.concert.shot_t = shot, w.clock
+                    t = self._play(w, t, 0.1)
+                    eye = np.asarray(w.cam.local.position)
+                    self.assertTrue(np.isfinite(eye).all())
+                    self.assertGreaterEqual(eye[1], venue.tall, (mode, shot))
+                    self.assertLess(np.abs(eye).max(), 25, (mode, shot))
+                self.assertLessEqual(venue.used, concert.PEOPLE)
+                self.assertGreater(venue.used, 500)
+
+    def test_every_venue_has_its_own_crowd(self):
+        from omaamp.scene import concert, crowd
+
+        w, styles = self._small(), []
+        t = 10.0
+        for mode in concert.CONCERT:
+            w.go(mode, True)
+            t = self._play(w, t, 0.3)
+            venue = w.concert.venue(mode)
+            people = slice(concert.BAND, venue.used)
+            styles.append(frozenset(venue.who[people, 3].astype(int)))
+            drawn = sum(g.material.count for g in w.concert.groups)
+            self.assertGreater(drawn, concert.BAND, mode)
+            self.assertLessEqual(drawn, venue.used)  # those behind the camera are left out
+            self.assertTrue(np.isfinite(venue.at).all())
+            up = venue.at[people][venue.who[people, 1] == crowd.RIDER]
+            if venue.riders:
+                self.assertEqual(len(up), venue.riders)
+                self.assertGreater(up[:, 1].min(), venue.tall * 0.6)  # on shoulders
+        self.assertEqual(len(frozenset.union(*styles)), sum(map(len, styles)))  # nobody is at home in two of them
+        self.assertEqual(len(styles[-1]), 4)  # kinds of aliens
+
+    def test_saucers_take_some_of_the_audience_up_and_bring_them_back(self):
+        from omaamp.scene import concert
+
+        w = self._small()
+        w.go(concert.ALIEN, True)
+        t = self._play(w, 10.0, 0.3)
+        venue = w.concert.venue(concert.ALIEN)
+        floor = slice(concert.BAND, concert.BAND + len(venue.home))
+        self.assertEqual(float(venue.at[floor, 1].max()), 0.0)
+        w.concert.show.hype = 1.0
+        t = self._play(w, t, 0.2)
+        self.assertGreater(float(venue.at[floor, 1].max()), 0.5)
+        w.concert.show.hype = 0.0
+        self._play(w, t, 0.2)
+        self.assertEqual(float(venue.at[floor, 1].max()), 0.0)
+
+    def test_the_lanterns_glow_and_no_other_chill_scene_does(self):
+        from omaamp.scene import calm
+
+        for mode in calm.CHILL:
+            w = self._small()
+            w.go(mode, True)
+            self._play(w, 10.0, 0.2)
+            self.assertEqual(w.bars.meshes[2].visible, mode == calm.LANTERNS)
+        self.assertGreater(float(w.bars.colors[1].data[:, :3].max()), 0.2)
+
+    def test_a_click_sets_something_off_at_a_concert_only(self):
+        w = self._small()
+        t = self._play(w, 10.0, 0.3)
+        w.poke()
+        self.assertEqual(w.concert.show.count, 0)
+        self.assertEqual(w.concert.venues, {})  # nothing is built before it is needed
+        self.assertFalse(w.bars.meshes[2].visible)  # and the other scenes look as they always did
+        w.go(16, True)
+        t = self._play(w, t, 0.3)
+        before = w.concert.show.count
+        w.poke()
+        self.assertEqual(w.concert.show.count, before + 1)
+        self._play(w, t, 0.2)
+        self.assertLessEqual(w.concert.lights.material.count, concert_beams())
 
     def test_the_chill_scenes_ignore_every_beat(self):
         from omaamp.devices import libs

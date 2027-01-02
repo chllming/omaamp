@@ -5,4 +5,5 @@
 
 MODES = ("bars", "orbit", "waterfall", "wave", "scope", "prism",
          "tunnel", "landscape", "balls", "twister", "scroller",
-         "lights", "tide", "halo", "lanterns")
+         "lights", "tide", "halo", "lanterns",
+         "club", "rock", "stadium", "festival", "alien")

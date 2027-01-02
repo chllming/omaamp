@@ -226,10 +226,38 @@ class Scenes(Windowed):
         self.assertEqual(app.viz_mode(), "halo")
         self.assertIs(app._keys()["z"].__func__, type(app).toggle_chill)
 
+    def test_b_goes_to_the_last_concert_and_z_comes_back_to_it(self):
+        app = self.app
+        app.set_viz_mode("twister")
+        app.toggle_concert()
+        self.assertEqual((app.viz_mode(), app.concert), ("club", True))
+        app.set_viz_mode("stadium")
+        app.toggle_chill()
+        self.assertTrue(app.chill)
+        app.toggle_chill()
+        self.assertEqual(app.viz_mode(), "stadium")
+        app.toggle_concert()
+        self.assertEqual(app.viz_mode(), "twister")
+        app.toggle_concert()
+        self.assertEqual(app.viz_mode(), "stadium")
+        self.assertIs(app._keys()["b"].__func__, type(app).toggle_concert)
+
+    def test_a_concert_stays_a_minute_when_scenes_change_by_themselves(self):
+        kick = patch.object(type(self.win), "kick", 1.0)
+        kick.start()
+        self.addCleanup(kick.stop)
+        self.app.set_viz_mode("club")
+        self.app.prefs["scene_auto"] = True
+        for now in (0.0, 25.0, 55.0):
+            self.win._change_scene(now)
+            self.assertEqual(self.app.viz_mode(), "club")
+        self.win._change_scene(61.0)
+        self.assertEqual(self.app.viz_mode(), "rock")
+
     def test_v_and_the_automatic_change_stay_in_the_family(self):
         from omaamp import viz
 
-        for kin in (viz.PARTY, viz.CHILL):
+        for kin in viz.FAMILIES.values():
             self.app.set_viz_mode(kin[0])
             seen = []
             for _ in kin:

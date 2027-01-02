@@ -26,6 +26,7 @@ from .scene.client import Scene
 IMMERSE_S = 3.0  # full scene: hide the controls after this long without a movement
 SETTLE_S = 2.6  # keep drawing this long after the last thing that moved
 AUTO_MIN, AUTO_MAX = 12.0, 22.0  # automatic scene changes wait for a beat inside this window
+CONCERT_MIN, CONCERT_MAX = 60.0, 75.0  # a concert has several cameras, so it stays longer
 CHILL_AUTO = 180.0  # chill scenes stay longer, and leave without waiting for one
 CHILL_S = 0.9  # how slowly the meters move with them
 
@@ -291,7 +292,8 @@ class OmaampWindow(Gtk.ApplicationWindow):
             if app.chill:
                 due = age > CHILL_AUTO
             else:
-                due = age > AUTO_MAX or (age > AUTO_MIN and self.kick > 0.8)
+                least, most = (CONCERT_MIN, CONCERT_MAX) if app.concert else (AUTO_MIN, AUTO_MAX)
+                due = age > most or (age > least and self.kick > 0.8)
             if due:
                 app.auto_scene()
 

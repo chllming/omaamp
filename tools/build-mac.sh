@@ -12,6 +12,7 @@
 # Signing: ad hoc unless OMAAMP_SIGN names a "Developer ID Application: ..." identity in the Mac's keychain. With
 # OMAAMP_NOTARY, a profile saved by `xcrun notarytool store-credentials`, the app and the .dmg are notarised too. (bash 3.2)
 set -euo pipefail
+umask 022 # others must be able to read what is packed here
 root="$(cd "$(dirname "$0")/.." && pwd)"
 ver="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' "$root/omaamp/__init__.py")"
 

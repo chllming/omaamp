@@ -1,5 +1,6 @@
 """The 3D scene. Bars, orbit and prism are arrangements of one swarm of boxes; waterfall, wave and scope
-are arrangements of one ribbon; the demo-scene modes in ``classics`` use both and a cloud of balls. Every mode can therefore morph into every other one, even half-way."""
+are arrangements of one ribbon; the demo-scene modes in ``classics`` use both and a cloud of balls, and the concerts add
+people and stage lights. Every mode can therefore morph into every other one, even half-way."""
 
 from __future__ import annotations
 
@@ -14,8 +15,9 @@ import wgpu
 from rendercanvas.offscreen import OffscreenRenderCanvas
 
 from .calm import CHILL, HALO, LANTERNS, LIGHTS, TIDE, Calm
+from .concert import CONCERT, Concert
 from .classics import BALLS, LANDSCAPE, SCROLLER, TUNNEL, TWISTER, Classics
-from .shapes import BOX_P, Boxes, Final, Ribbon, additive, basic, smooth, studio, up_normals, zeros
+from .shapes import BOX_P, Boxes, Final, Ribbon, additive, basic, on_top, smooth, studio, up_normals, zeros
 
 COLS, ROWS = 28, 9  # the swarm: columns across, rows deep
 M = COLS * ROWS
@@ -25,7 +27,7 @@ SAMPLES = 2  # rendered pixels per output pixel, each way
 MORPH_S = 1.7
 EASE_S = 3.6  # the same, on the way to a chill scene
 BARS, ORBIT, WATERFALL, WAVE, SCOPE, PRISM = range(6)
-MODES = 15
+MODES = 20
 PI = math.pi
 
 
@@ -99,7 +101,7 @@ class World:
         body = gfx.MeshStandardMaterial(color_mode="vertex", metalness=0.92, roughness=0.22)
         body.env_map = studio()
         body.env_map_intensity = 1.1
-        self.bars = Boxes(M, [(body, 0), (additive(basic()), 5)])
+        self.bars = Boxes(M, [(body, 0), (on_top(additive(basic())), 5)])
         self.caps = Boxes(M, [(basic(), 1)])
         self.ribbon = Ribbon(V, U)
         scene.add(*self.bars.meshes, *self.caps.meshes, *self.ribbon.objects)
@@ -114,6 +116,7 @@ class World:
         self._build_state()
         self.chill = Calm(self, M, V * U)
         self.classics = Classics(self, V, U)
+        self.concert = Concert(self, V * U)
         scene.add(*self.classics.dots.meshes, *self.chill.curtains)
 
     # ------------------------------------------------------------- building
@@ -208,24 +211,25 @@ class World:
         n, half = np.arange(M), np.abs(self.i * 2 / (COLS - 1) - 1)
         rows = np.minimum(self.j * 7, 95)
         # per mode: which history row and band moves a box, where it sits in the gradient, how bright it is,
-        # what it shines by itself, and whether it wears a cap
+        # and whether it wears a cap
         flat = (rows, across, self.i / (COLS - 1))
         deep = np.exp(-self.j * 0.2)
         self.tied = {
-            BARS: (*flat, deep, 0.0, 1.0), WATERFALL: (*flat, deep, 0.0, 0.6),
-            WAVE: (*flat, deep + 0.4, 0.0, 0.0), SCOPE: (*flat, deep + 0.4, 0.0, 0.0),
+            BARS: (*flat, deep, 1.0), WATERFALL: (*flat, deep, 0.6),
+            WAVE: (*flat, deep + 0.4, 0.0), SCOPE: (*flat, deep + 0.4, 0.0),
             ORBIT: (self.tier * 5, (self.ring_band * last * 0.8).astype(int), self.ring_band,
-                    np.exp(-self.tier * 0.5), 0.0, 1.0),
+                    np.exp(-self.tier * 0.5), 1.0),
             PRISM: (self.tier * 4, (self.prism_band * last * 0.8).astype(int), self.prism_band,
-                    np.exp(-self.tier * 0.35) * 0.8, 0.0, 1.0),
-            TUNNEL: (mid, (half * last * 0.7).astype(int), self.j / (ROWS - 1), np.full(M, 0.9), 0.5, 0.0),
-            LANDSCAPE: (mid + 2, n * 5 % 50, (n * 5 % 50) / 50, np.full(M, 0.8), 0.1, 1.0),
-            BALLS: (self.tier * 6, (half * last * 0.8).astype(int), half, np.exp(-self.tier * 0.3), 0.0, 1.0),
-            TWISTER: (np.minimum(n // 3, 95), np.array([22, 4, 40])[n % 3], n // 3 / 83, np.full(M, 0.9), 0.22, 0.0),
-            SCROLLER: (mid, 3 + self.j * 5, self.j / (ROWS - 1), np.full(M, 0.55), 0.9, 0.0),
-            LIGHTS: (mid, n * 5 % 46, 0.35 + 0.5 * (n * 5 % 46) / 46, np.full(M, 0.35), 0.15, 0.0),
-            TIDE: (mid, mid, half, np.full(M, 0.3), 0.0, 0.0), HALO: (mid, mid, half, np.full(M, 0.3), 0.0, 0.0),
-            LANTERNS: (mid, n * 7 % 46, 0.30 + 0.70 * (n * 7 % 46) / 46, np.full(M, 0.9), 2.1, 0.0)}
+                    np.exp(-self.tier * 0.35) * 0.8, 1.0),
+            TUNNEL: (mid, (half * last * 0.7).astype(int), self.j / (ROWS - 1), np.full(M, 0.9), 0.0),
+            LANDSCAPE: (mid + 2, n * 5 % 50, (n * 5 % 50) / 50, np.full(M, 0.8), 1.0),
+            BALLS: (self.tier * 6, (half * last * 0.8).astype(int), half, np.exp(-self.tier * 0.3), 1.0),
+            TWISTER: (np.minimum(n // 3, 95), np.array([22, 4, 40])[n % 3], n // 3 / 83, np.full(M, 0.9), 0.0),
+            SCROLLER: (mid, 3 + self.j * 5, self.j / (ROWS - 1), np.full(M, 0.55), 0.0),
+            LIGHTS: (mid, n * 5 % 46, 0.35 + 0.5 * (n * 5 % 46) / 46, np.full(M, 0.35), 0.0),
+            TIDE: (mid, mid, half, np.full(M, 0.3), 0.0), HALO: (mid, mid, half, np.full(M, 0.3), 0.0),
+            LANTERNS: (mid, n * 7 % 46, 0.30 + 0.70 * (n * 7 % 46) / 46, np.full(M, 0.9), 0.0),
+            **{m: (mid, (half * last * 0.8).astype(int), half, np.zeros(M), 0.0) for m in CONCERT}}  # they paint their own
         delay = np.abs(self.i - (COLS - 1) / 2) / COLS + self.j / ROWS * 0.5
         self.delay = delay / delay.max()
         # weights: how much each mode owns each box, and the scene as a whole
@@ -249,6 +253,7 @@ class World:
         self.burst = self.fade = 9.0
         self.bling = 0.7
         self.calm = 0.0  # 1 in the chill scenes: no beat, no flash, no burst
+        self.heard = np.zeros(64)  # the levels of this frame
         self.drift = 0.0  # a clock for what twinkles; slow when it is calm
         self.yaw = self.pitch = 0.0
         self.stops = self.old = [(0, (0.36, 0.17, 1)), (0.5, (1, 0.17, 0.84)), (1, (0.13, 0.95, 1))]
@@ -301,6 +306,7 @@ class World:
         self.mode, self.p = mode, 1.0 if now_ else 0.0
         self.box_from, self.all_from = self.wbox.copy(), self.wall.copy()
         self.classics.go()
+        self.concert.go(mode)
 
     def poke(self, power=1.0):
         """A click: shockwave, camera kick and a handful of sparks."""
@@ -308,6 +314,7 @@ class World:
         if self.mode in CHILL:
             return
         self.kick = max(self.kick, 0.9 * power)
+        self.concert.cue(self.clock)
         self._sparks()
 
     # ------------------------------------------------------------- frame
@@ -356,11 +363,12 @@ class World:
         e = float(smooth(self.p))
         self.wall = self.all_from * (1 - e)
         self.wall[self.mode] += e
-        self.calm = calm = float(self.wall[CHILL[0]:].sum())
+        self.calm = calm = float(self.wall[list(CHILL)].sum())
         self.chill.step(dt, feed)
-        bass = feed["bass"]
+        self.heard = np.asarray(feed["levels"], float)
+        bass, kicked = feed["bass"], False
         if self.mode not in CHILL and bass - self.last_bass > 0.035 and bass > 0.3 and t - self.last_kick > 0.28:
-            self.kick, self.last_kick = 1.0, t
+            self.kick, self.last_kick, kicked = 1.0, t, True
             self.waves.append([t, 0.8])
             self._sparks()
         self.last_bass = bass
@@ -371,22 +379,26 @@ class World:
             self.pitch *= math.exp(-dt * 0.9)
         bass = bass * (1 - calm) + self.chill.breath * 0.6 * calm
         self._track_audio(dt, feed)
+        self.concert.step(t, dt, kicked)
         self.classics.step(t, dt, feed)
         self._swarm(t, dt, feed)
         self._ribbon(t, dt, feed)
         self.classics.draw(t, feed)
         self.chill.draw()
-        self.mirror = self.wall[TUNNEL] < 0.3  # no floor under a tunnel, so nothing to reflect
-        for mesh in self.bars.meshes[1::2] + self.caps.meshes[1::2]:
+        self.concert.draw(t)
+        self.mirror = self.wall[TUNNEL] + self.concert.mirrored() < 0.3  # no floor under a tunnel, and a crowd covers it
+        for mesh in (self.bars.meshes[1], *self.caps.meshes[1::2]):
             mesh.visible = bool(self.mirror)
+        self.bars.meshes[3].visible = bool(self.mirror and self.bars.meshes[2].visible)
         self._beams(t, feed)
         self._floor(t)
         self._cover(t)
         self._dust(t, dt, bass)
         self._light(t, bass)
         self._camera(t)
+        self.concert.finish(t, self.cam.local.position)
         self.bloom.bloom_strength = 0.03 + 0.13 * self.bling * (1 - 0.35 * calm) + 0.05 * self.kick * self.bling
-        self.final.put(kick=self.kick * self.bling, flash=self.flash * self.bling)
+        self.final.put(kick=self.kick * self.bling * (1 - 0.6 * self.concert.total), flash=self.flash * self.bling)
         self.renderer.render(self.scene, self.cam)
 
     def shape(self):
@@ -448,6 +460,8 @@ class World:
             return self.chill.lanterns()
         if mode in (TIDE, HALO):
             return self.chill.gone()
+        if mode in CONCERT:
+            return self.concert.boxes(mode, t)
         at = np.clip(((i + 0.5) / COLS * U).astype(int), 0, U - 1)  # SCOPE: rings of ticks round the tube
         a = j / ROWS * 2 * PI + t * 0.8
         up = np.stack([nil, np.cos(a), np.sin(a)], 1)
@@ -462,11 +476,11 @@ class World:
         if W[SCOPE].any():
             self.line_s = self._tube_line(feed)
         hist, on = feed["history"], [m for m in range(MODES) if W[m].any()]
-        target = where = dim = own = show = 0.0
+        target = where = dim = show = 0.0
         for m in on:
-            row, band, hue_at, bright, shine, cap = self.tied[m]
+            row, band, hue_at, bright, cap = self.tied[m]
             target = target + W[m] * hist[row, band]
-            where, dim, own, show = where + W[m] * hue_at, dim + W[m] * bright, own + W[m] * shine, show + W[m] * cap
+            where, dim, show = where + W[m] * hue_at, dim + W[m] * bright, show + W[m] * cap
         rise, sink = (1 - math.exp(-dt * (rate * (1 - self.calm) + 0.6 * self.calm)) for rate in (40, 11))
         self.lv += (target - self.lv) * np.where(target > self.lv, rise, sink)
         lv = self.lv
@@ -479,20 +493,31 @@ class World:
         moving = 4 * self.p * (1 - self.p) * (1 - 0.7 * self.calm)  # boxes leap toward the camera on their way
         hop = np.sin(PI * smooth(self.p * 1.7 - self.delay * 0.7)) * moving
         origin = origin + np.stack([0 * hop, hop * 0.5, hop * 1.3 * np.cos(self.i * 0.7)], 1)
-        firm = W[LANTERNS] + 0.6 * W[LIGHTS]  # these keep their height whatever the music does
+        live = W[list(CONCERT)].sum(0)
+        firm = W[LANTERNS] + 0.6 * W[LIGHTS] + live  # these keep their height whatever the music does
         h = np.minimum(0.05, tall) * (1 - firm) + (lv ** 1.25 * (1 - firm) + firm) * tall
         self.bars.place(origin - up * (h * centre)[:, None], right, up, front, bw, bd, h)
-        # paint: a dark metal body, plus light that climbs with the level
+        # paint: a dark metal body, brighter where the level has climbed; at a concert the boxes shine by themselves
         B, yy = self.bling, BOX_P[None, :, 1]
         climb = np.where(centre[:, None] > 0.25, np.abs(yy * 2 - 1), yy) * lv[:, None]
         base = self.ramp(np.clip(0.15 + 0.85 * climb, 0, 1))
         hue = self.ramp(where)
         one = np.ones((M, 24, 1))
-        self.bars.paint(0, np.concatenate([0.18 * base + 0.72 * hue[:, None] + 0.04, one], 2))
-        glow = ((0.16 + (own * (0.5 + 0.9 * B * (lv + 0.4 * self.kick)))[:, None] + (0.8 + 1.0 * B) * (0.35 * climb + climb ** 1.7) + 0.30 * B * self.kick * climb)
-                * dim[:, None] * (1 - 0.5 * W[ORBIT] + 0.5 * W[PRISM])[:, None])
-        glow = glow * (1 + W[LANTERNS][:, None] * (2.6 * (1 - yy) ** 2 - 0.35))  # the flame is at the bottom
-        self.bars.paint(1, np.concatenate([(base * 0.28 + hue[:, None] * 0.72) * glow[..., None], one], 2))
+        skin = 0.18 * base + 0.72 * hue[:, None] + 0.04
+        lit, paper = self.concert.on or self.wall[LANTERNS] > 1e-4, W[LANTERNS][:, None, None]
+        for mesh in self.bars.meshes[2:]:
+            mesh.visible = bool(lit)
+        if lit:
+            lamp = np.zeros((M, 24, 3))
+            if self.wall[LANTERNS] > 1e-4:  # thin paper: dark outside, and the flame inside is at the bottom
+                skin = skin * (1 - 0.85 * paper)
+                lamp += paper * self.chill.flame(hue, yy, lv)
+            if self.concert.on:
+                body, light = self.concert.paint(t)
+                skin = skin * (1 - live)[:, None, None] + body[:, None]
+                lamp += light[:, None]
+            self.bars.paint(1, np.concatenate([lamp, one], 2))
+        self.bars.paint(0, np.concatenate([skin, one], 2))
         # peak caps float above and fall with gravity
         up_now = lv >= self.peak
         self.fall = np.where(up_now, 0, self.fall + 1.5 * dt)
@@ -624,10 +649,14 @@ class World:
         for light, c, x in zip(self.lights, col, (-4, 4)):
             light.color = tuple(np.clip(c ** (1 / 2.2), 0, 1))
             light.intensity = (40 + 110 * bass) * (1 - 0.78 * ring)
-            light.local.position = (x * math.cos(t * 0.3), 3.6, 4.2 + 1.2 * math.sin(t * 0.4))
+            at = np.array((x * math.cos(t * 0.3), 3.6, 4.2 + 1.2 * math.sin(t * 0.4)))
+            live = self.concert.total  # at a concert they hang over the front of the stage
+            light.intensity *= 1 - 0.45 * live
+            light.color = tuple(np.clip((c * (1 - 0.6 * live) + 0.5 * live) ** (1 / 2.2), 0, 1))  # and are nearly white
+            light.local.position = at * (1 - live) + np.array((x * 0.75, 3.9, -1.9)) * live
 
     def _beams(self, t, feed):
-        on = max(0.0, self.bling - 0.25) / 0.75 * (1 - float(self.wall[TUNNEL])) * (1 - self.calm)
+        on = max(0.0, self.bling - 0.25) / 0.75 * (1 - float(self.wall[TUNNEL])) * (1 - self.calm) * max(0.0, 1 - 2 * self.concert.total)
         self.beam.visible = on > 0
         if on <= 0:
             return
@@ -654,7 +683,7 @@ class World:
         for born, power in self.waves:
             q = t - born
             ring = np.exp(-(((r - 1 - q * 6.5) / (0.10 + q * 0.22)) ** 2)) * power * math.exp(-q * 2.2) * self.bling
-            out[:, :3] += c[1] * (ring * 1.4)[:, None]
+            out[:, :3] += c[1] * (ring * 1.4 * (1 - 0.8 * self.concert.total))[:, None]
         out[:, 3] = (0.56 + 0.44 * smooth((r - 4) / 8)) * (1 - 0.25 * self.wall[LIGHTS]) * (1 - smooth(self.wall[TUNNEL] * 1.5))
         self.floor_col.update_full()
 
@@ -670,11 +699,12 @@ class World:
                  TWISTER: (3.9, 0, self.cover_y - 0.2, -3.9, 0, 0.12),
                  SCROLLER: (2.3, 0, 4.15 + 0.3 * tall, -1.2, 0, 0.45),
                  LIGHTS: (1.9, 0, 1.12, -1.2, 0, 0.0), TIDE: (4.4, 0, 3.7 + 0.8 * tall, -11.5, 1, 0.0),
-                 HALO: (1.85, 0, self.chill.planet_y(), 0, 1, 0.0), LANTERNS: (2.3, 0, 2.3 + 0.3 * tall, 0.3, 0, 0.0)}
+                 HALO: (1.85, 0, self.chill.planet_y(), 0, 1, 0.0), LANTERNS: (2.3, 0, 2.3 + 0.3 * tall, 0.3, 0, 0.0),
+                 **{m: self.concert.venues[m].cover for m in self.concert.on}}
         if self.wall[TUNNEL] > 0:  # the light at its end
             x, y, z = self.classics._bore(np.float64(24.0))
             poses[TUNNEL] = (4.6, x, y, z, 1, 0.0)
-        return sum(np.array(poses[m]) * self.wall[m] for m in poses)
+        return sum(np.array(poses[m], float) * self.wall[m] for m in poses)
 
     def _cover(self, t):
         size, cx, cy, cz, disc, swing = self._cover_pose()
@@ -721,7 +751,7 @@ class World:
                 mesh.material.color = (g * f, g * f, g * f, 1)
 
     def _sparks(self):
-        if self.bling < 0.15 or not hasattr(self, "cap_at"):
+        if self.bling < 0.15 or self.concert.total > 0.5 or not hasattr(self, "cap_at"):
             return
         dead = np.nonzero(self.life[self.nd:] <= 0)[0][:int(70 * self.bling)] + self.nd
         if not len(dead):
@@ -815,10 +845,9 @@ class World:
         return 0.16 * math.sin(t * 0.2), 0.10 + 0.07 * math.sin(t * 0.23) + 0.08 * tall, \
             box(1.45, 0.35, 4.5, 0.6, -0.6) + [(x, self.cover_y + 1.75, -3.9) for x in (-1.5, 1.5)]
 
-    def _camera(self, t):
-        asp = self.cam.aspect
-        tan = math.tan(math.radians(self.cam.fov) / 2) * 2 / (1 + asp)  # pygfx's fov is the mean of both axes
-        views = [(float(self.wall[m]), self._view(m, t)) for m in range(MODES) if self.wall[m] > 1e-4]
+    def _fit(self, t, asp, tan, share):
+        """The camera for the scenes that stand round the middle: it turns, and keeps their outline in the tile."""
+        views = [(float(self.wall[m]) / share, self._view(m, t)) for m in range(MODES) if m not in CONCERT and self.wall[m] > 1e-4]
         ang = sum(w * v[0] for w, v in views) + math.sin(PI * smooth(self.p)) * 0.5 * (self.p < 1) * (1 - 0.85 * self.calm) + self.yaw
         el = sum(w * v[1] for w, v in views) + self.pitch
         fwd = np.array([math.sin(ang) * math.cos(el), math.sin(el), math.cos(ang) * math.cos(el)])
@@ -837,7 +866,19 @@ class World:
         dist *= 1 - 0.03 * self.kick * self.bling
         pos = up * centre + fwd * dist
         pos[1] = max(pos[1], 0.25)
+        return pos, up * centre
+
+    def _camera(self, t):
+        asp = self.cam.aspect
+        tan = math.tan(math.radians(self.cam.fov) / 2) * 2 / (1 + asp)  # pygfx's fov is the mean of both axes
+        live = self.concert.total
+        pos = look = 0.0
+        if live < 1 - 1e-4:
+            pos, look = (v * (1 - live) for v in self._fit(t, asp, tan, 1 - live))
+        for mode, k in self.concert.on.items():
+            p, at = self.concert.view(mode, t, asp, tan, self.yaw, self.pitch)
+            pos, look = pos + p * k, look + at * k
         self.cam.local.position = pos
-        self.cam.look_at(up * centre)
+        self.cam.look_at(look)
         if roll := self.classics.roll:
             self.cam.local.rotation = la.quat_mul(self.cam.local.rotation, (0, 0, math.sin(roll / 2), math.cos(roll / 2)))

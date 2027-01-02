@@ -35,8 +35,10 @@ DEFAULT_PREFS = {
     "text_size": "reading",
     "time_remaining": False,
     "viz_mode": "bars",  # one of viz.MODES, or off
-    "party_mode": "bars",  # where z goes back to
+    "party_mode": "bars",  # the scene last used of each kind: where z and b go back to
+    "concert_mode": "club",
     "chill_mode": "lights",
+    "loud": "party",  # the kind that z returns to from a chill scene: party or concert
     "viz_colors": "theme",
     "bling": 0.7,
     "scene_auto": False,  # scenes change by themselves, on a beat

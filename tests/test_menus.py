@@ -51,7 +51,7 @@ class EveryMenu(unittest.TestCase):
 
         app = player()
         for mac in (False, True):
-            for scene in ("bars", "tide", "off"):
+            for scene in ("bars", "tide", "rock", "off"):
                 app.prefs["viz_mode"] = scene
                 with self.subTest(mac=mac, scene=scene), mock.patch.object(host, "MAC", mac):
                     main, _ = build(menu_items.application(app, lambda: None))

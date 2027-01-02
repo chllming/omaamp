@@ -7,6 +7,7 @@
 # OMAAMP_KEY is the Ed25519 key (default ~/Documents/private/omaamp/update-key.pem). Its public half is in
 # omaamp/update.py and npm/omaamp/bin/omaamp.js; without it no installed Omaamp takes the package.
 set -euo pipefail
+umask 022 # others must be able to read what is packed here
 repo="$(git -C "$(dirname "$(readlink -f "$0")")/.." rev-parse --show-toplevel)"
 cd "$repo"
 key="${OMAAMP_KEY:-$HOME/Documents/private/omaamp/update-key.pem}"

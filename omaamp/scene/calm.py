@@ -217,6 +217,13 @@ class Calm:
         return (np.stack([x, 0.15 + way * 8.2, deep], 1), np.stack([c, nil, s], 1), up, np.stack([-s, nil, c], 1),
                 0.105 * size, 0.105 * size, 0.34 * size, nil)
 
+    def flame(self, hue, up, loud):
+        """The light in the paper of each lantern: warm and strongest near its foot. It wavers slowly."""
+        waver = 0.90 + 0.10 * np.sin(self.t * 0.8 * self.pace + self.build * 50)
+        warm = hue[:, None] * 0.55 + np.float64((0.50, 0.17, 0.03))
+        strong = (0.17 + 0.22 * self.w.bling) * (0.65 + 0.35 * self.breath + 0.5 * loud) * waver
+        return warm * ((0.10 + 1.50 * (1 - up) ** 1.6) * strong[:, None])[..., None]
+
     # ------------------------------------------------------------- boxes nobody needs
     def gone(self):
         w = self.w

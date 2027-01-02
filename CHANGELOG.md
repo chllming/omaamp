@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 — 2027-01-02
+
+- **Concerts.** Five new scenes with a stage, a light show and crowds of 930 to almost 3,600 who hear the music: a house club, a hard rock stage, a stadium, a festival and an alien planet. They find the beat and jump, clap, punch the air or bang their heads to it. In a quiet passage the phones come out, and when the beat returns the flames, cannons, confetti or fireworks go off. Cameras cut between the back of the room, the stage and the view into the crowd, always on a beat.
+- `B`, or **concert** on the stage, goes to the concert you last used and back. `V` steps through the five. Click the stage to set something off.
+- **Every venue has its own crowd.** The club wears sequins and LED glasses. The rock crowd has long hair, denim, a circle pit and crowd surfers. The stadium comes in the colours of two sides, and the festival in tie-dye and straw hats, with friends on shoulders. Four kinds of aliens fill the planet, and the saucers over it lift a few of them up when the beat returns.
+- **The lanterns glow.** In *Lanterns* the flame inside the paper never showed. It does now.
+
 ## 1.5.0 — 2026-12-31
 
 - **Omaamp is open source**, under the MIT licence. `THIRD-PARTY.md` names what others made.

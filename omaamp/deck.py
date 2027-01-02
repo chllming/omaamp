@@ -290,12 +290,13 @@ class StageTile(Gtk.Overlay):
         self.ask.set_visible(False)
         self.mode = button("bars", app.cycle_vis, "quiet", "Next scene (v). Right-click for all")
         self.chill = button("chill", app.toggle_chill, "quiet", "Calm scenes for the corner of your eye, or the loud ones (z)")
+        self.concert = button("concert", app.toggle_concert, "quiet", "A club, a rock stage, a stadium, a festival or an alien planet, with a crowd (b)")
         self.colors = button("theme", app.cycle_colors, "quiet", "Next colours (c)")
         self.eq = button("eq", app.toggle_eq, "quiet", "Equalizer (e)")
         self.full = button("full", app.toggle_focus, "quiet", "Whole window (f)")
         self.bar = Gtk.Box(valign=Gtk.Align.END)
         self.bar.add_css_class("shade")
-        for w in (self.info, self.ask, self.mode, self.chill, self.colors, self.eq, self.full):
+        for w in (self.info, self.ask, self.mode, self.chill, self.concert, self.colors, self.eq, self.full):
             self.bar.append(w)
         self.add_overlay(self.bar)
         self._from, self._moved = (0.0, 0.0), 0.0
@@ -349,8 +350,10 @@ class StageTile(Gtk.Overlay):
         self.colors.set_visible(not narrow and not tight)
         self.eq.set_visible(not tight)
         self.chill.set_visible(not narrow)
+        self.concert.set_visible(self.get_width() >= 330 and not tight)
         put(self.colors, app.viz_colors())
         lit(self.chill, app.chill)
+        lit(self.concert, app.concert)
         lit(self.eq, app.panel_visible("eq"))
         lit(self.full, app.layout_preset() == "full")
         self.bar.set_opacity(1.0 if flash or not self.win.immersed else 0.0)
@@ -659,7 +662,7 @@ class EqTile(Gtk.Box):
 # =========================================================================
 KEYS = (("space", "play, pause"), ("n  p", "next, previous"), ("← →", "seek 5 seconds"), ("[ ]", "volume"),
         ("/", "search everything"), ("tab", "songs, albums… in a search"), ("j  k", "move in the list"), ("enter", "play or open"), ("q", "add to queue"),
-        ("1 – 4", "queue, library, for you, song"), ("v  c", "scene, colours"), ("z", "chill or party scenes"), ("-  +", "bling"),
+        ("1 – 4", "queue, library, for you, song"), ("v  c", "scene, colours"), ("z  b", "chill scenes, concerts"), ("-  +", "bling"),
         ("a", "change scenes by itself"), ("f  m", "full scene, mini"), ("e  o", "equalizer, speakers"),
         ("s  r", "shuffle, repeat"), ("drag", "turn the scene"), ("esc", "back"), ("cmd q" if host.MAC else "ctrl q", "quit"))
 

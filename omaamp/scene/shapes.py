@@ -88,6 +88,12 @@ def additive(material):
     return material
 
 
+def on_top(material):
+    """For a second layer on the same triangles: equal depth is near enough."""
+    material.depth_compare = "<="
+    return material
+
+
 def zeros(n, k):
     return gfx.Buffer(np.zeros((n, k), np.float32))
 

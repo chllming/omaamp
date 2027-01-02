@@ -495,7 +495,10 @@ class OmaampApp(Gtk.Application):
         self._auto_mode = ""
         self.prefs["viz_mode"] = mode
         if mode != "off":
-            self.prefs["chill_mode" if mode in viz.CHILL else "party_mode"] = mode
+            kind = viz.kind(mode)
+            self.prefs[kind + "_mode"] = mode
+            if kind != "chill":
+                self.prefs["loud"] = kind
         self.prefs.save()
         self.model.say(viz.MODE_LABELS.get(mode, mode).lower())
         if self.window:
@@ -536,11 +539,22 @@ class OmaampApp(Gtk.Application):
     def chill(self) -> bool:
         return self.viz_mode() in viz.CHILL
 
+    @property
+    def concert(self) -> bool:
+        return self.viz_mode() in viz.CONCERT
+
+    def _go_to(self, kind: str) -> None:
+        """The scene last used of this kind."""
+        kin = viz.FAMILIES.get(kind, viz.PARTY)
+        mode = self.prefs.get(kind + "_mode")
+        self.set_viz_mode(mode if mode in kin else kin[0])
+
     def toggle_chill(self):
         """Between the quiet scenes and the loud ones, back to the one last used of each."""
-        key, kin = ("party_mode", viz.PARTY) if self.chill else ("chill_mode", viz.CHILL)
-        mode = self.prefs.get(key)
-        self.set_viz_mode(mode if mode in kin else kin[0])
+        self._go_to(self.prefs.get("loud") or "party" if self.chill else "chill")
+
+    def toggle_concert(self):
+        self._go_to("party" if self.concert else "concert")
 
     def auto_scene(self) -> None:
         """The next scene, picked by the player; the user's own choice stays saved."""
@@ -2080,7 +2094,7 @@ class OmaampApp(Gtk.Application):
             "j": lambda: pl.move(1), "k": lambda: pl.move(-1), "down": lambda: pl.move(1), "up": lambda: pl.move(-1),
             "return": pl.activate_selected, "kp_enter": pl.activate_selected, "q": pl.queue_selected,
             "delete": pl.remove_selected, "backspace": pl.go_back, "l": pl.scroll_to_current_now,
-            "g": pl.toggle_grid, "v": self.cycle_vis, "z": self.toggle_chill, "c": self.cycle_colors, "a": self.toggle_auto,
+            "g": pl.toggle_grid, "v": self.cycle_vis, "z": self.toggle_chill, "b": self.toggle_concert, "c": self.cycle_colors, "a": self.toggle_auto,
             "-": lambda: self.set_bling(self.prefs["bling"] - 0.1), "+": lambda: self.set_bling(self.prefs["bling"] + 0.1),
             "=": lambda: self.set_bling(self.prefs["bling"] + 0.1),
             "e": self.toggle_eq, "f": self.toggle_focus, "m": self.toggle_mini,

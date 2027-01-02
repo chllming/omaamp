@@ -12,10 +12,11 @@ import numpy as np
 import pygfx as gfx
 
 from .calm import CHILL, HALO
+from .concert import CLUB, CONCERT
 from .shapes import smooth, zeros
 
 TUNNEL, LANDSCAPE, BALLS, TWISTER, SCROLLER = range(6, 11)
-DOTTED = (TUNNEL, LANDSCAPE, BALLS, SCROLLER, *CHILL)
+DOTTED = (TUNNEL, LANDSCAPE, BALLS, SCROLLER, *CHILL, *CONCERT)
 PI = math.pi
 RINGS, AROUND, STEP = 96, 64, 0.42  # the tunnel: rings, dots per ring, distance between rings
 FAR = 40.0
@@ -184,11 +185,11 @@ class Classics:
     def draw(self, t, feed):
         total = self.weight.sum(0)
         w = self.w.wall
-        self.dots.show(bool(self.on), bool(w[BALLS] + w[SCROLLER] + w[HALO] > 0.01))
+        self.dots.show(bool(self.on), bool(w[BALLS] + w[SCROLLER] + w[HALO] + w[CLUB] > 0.01))
         if not self.on:
             return
         make = {TUNNEL: self._tunnel, LANDSCAPE: self._flight, BALLS: self._balls, SCROLLER: self._scroller,
-                **self.w.chill.makers()}
+                **self.w.chill.makers(), **self.w.concert.makers()}
         pos, size, rgb = 0.0, 0.0, 0.0
         for m, k in self.on.items():
             p, s, c = make[m](t, feed)

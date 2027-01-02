@@ -227,7 +227,7 @@ The EQ is real: it is a PipeWire filter-chain, not a picture.
 ## The scene
 
 A real 3D engine (pygfx on wgpu, over Vulkan) draws one scene with lights, reflections, bloom and beams. It has eleven
-party modes and four chill ones, and they morph into each other instead of cutting:
+party modes, five concerts and four chill ones, and they morph into each other instead of cutting:
 
 | Mode | Look |
 | --- | --- |
@@ -242,19 +242,30 @@ party modes and four chill ones, and they morph into each other instead of cutti
 | Orbit | A ring of spokes around the cover |
 | Waterfall | The last seconds of the spectrum as a landscape |
 | Scope | The waveform as a glowing tube |
+| **House club** | A DJ before a wall of light, lasers in the haze, a mirror ball and 930 dancers in sequins, LED glasses and piping that lights up on the beat |
+| **Hard rock** | A wall of amplifiers, a bell, flames and cannons, a band, and 2,700 people in black: long hair, denim, a circle pit and crowd surfers |
+| **Stadium** | 3,500 people on the floor in the colours of two sides, with scarves, and 6,144 in the stands, clapping on two and four; a runway, lamp banks and the cover on three screens |
+| **Festival** | A sun of light bars at night, flags, confetti and fireworks; tie-dye, straw hats, beach balls and friends on shoulders |
+| **Alien planet** | A gate of turning hoops under a ringed planet, saucers for lamps, and 1,640 aliens of four kinds. When the beat returns, the saucers lift a few of them up |
 | *Northern lights* | Slow curtains of light over a far town, reflected in the ground |
 | *Tide* | A moonlit sea, with the cover as the moon and its light on the water |
 | *Halo* | The cover as a planet; 5,200 dots orbit it in rings |
 | *Lanterns* | Paper lanterns that take more than a minute to rise out of sight |
 
-The last four are the **chill** scenes, made for the corner of your eye. `z` switches between chill and party, back to the
-scene you last used of each. In chill nothing follows the beat: no flashes, beams, sparks or shaking. The music only
+The five in bold are the **concerts**; `b` goes there and back. The crowd hears the music. It finds the beat and keeps
+counting through gaps, so people jump, punch the air, clap or bang their heads together, and every 32 beats they do
+something else. Each venue has its own crowd, with its own clothes, hair and way of dancing. In a quiet passage they sway with their phones up, and when the beat returns everything goes off at
+once. The cameras cut on a beat, and some look from the stage into the crowd. Click the stage for the venue's own
+fireworks. Lights pulse no faster than the beat, and `-` takes out the lasers, flames and paper.
+
+The last four are the **chill** scenes, made for the corner of your eye. `z` switches between chill and the louder scenes, back to
+the one you last used of each. In chill nothing follows the beat: no flashes, beams, sparks or shaking. The music only
 shows over seconds, as higher swells or brighter light, and a new song's cover dissolves in place. The meters and the
 light around the active tile slow down too, and the scene draws 30 pictures a second at most.
 
 
 - `v` is the next scene of the same kind and `c` the next colours. `a` lets the scenes change by themselves: party
-  scenes on a beat, chill scenes every three minutes. `-` and `+` set the bling: beams, sparks, shake and glow, down to none.
+  scenes on a beat, concerts after a minute, chill scenes every three. `-` and `+` set the bling: beams, sparks, shake and glow, down to none.
 - Drag the stage to turn it, click for a shockwave, double-click or `f` for the whole window. There the controls
   leave after three seconds and return when the pointer moves.
 - Colours: Theme, Neon, Sunset, Fire, Ice, Aurora, Classic LED, Rainbow and Album art (from the cover). The stage is a
@@ -429,6 +440,7 @@ One key, one action, whenever no text field has the focus. `?` shows them all in
 | `j` `k` or arrows, `Enter`, `q` | Move in the list, play or open, add to the queue |
 | `1` `2` `3` `4` | Queue, library, For you, song |
 | `v`, `c`, `a`, `-` `+` | Next scene, colours, change scenes by itself, bling |
+| `z`, `b` | Chill scenes, concerts, and back |
 | `f`, `m`, `e`, `o` | Full scene, mini, equalizer, speakers |
 | `s`, `r`, `g`, `l` | Shuffle, repeat, covers or list, show the playing song |
 | `F10`, `Ctrl+Q` | Menu, quit and stop the music |
